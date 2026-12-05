@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+html { scroll-behavior: smooth; }
+button:not(:disabled), select { cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
