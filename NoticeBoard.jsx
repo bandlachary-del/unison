@@ -72,7 +72,8 @@ function matchesGrade(grade, query) {
   return (value.match(/\d+/g) || []).includes(String(Number(number[1])));
 }
 
-export default function NoticeBoard() {
+export default function NoticeBoard({ embedded = false }) {
+  const Heading = embedded ? "h2" : "h1";
   const [notices, setNotices] = useState([]);
   const [status, setStatus] = useState("loading"); // loading | live | sample
   const [tab, setTab] = useState("All");
@@ -123,9 +124,9 @@ export default function NoticeBoard() {
     <section aria-labelledby="notice-title" className="bg-[#F8FAFC] py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header className="text-center">
-          <h1 id="notice-title" className="font-serif text-3xl font-bold text-[#1E3A8A] sm:text-4xl">
+          <Heading id="notice-title" className="font-serif text-3xl font-bold text-[#1E3A8A] sm:text-4xl">
             Notice Board
-          </h1>
+          </Heading>
           <span className="mx-auto mt-4 block h-1 w-16 rounded bg-[#D97706]" aria-hidden="true" />
           <p className="mt-4 text-slate-600">
             Calendars, syllabus plans, exam timetables and circulars.

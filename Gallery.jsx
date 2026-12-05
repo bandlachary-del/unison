@@ -148,7 +148,8 @@ function Lightbox({ photos, index, onChange, onClose }) {
   );
 }
 
-export default function Gallery() {
+export default function Gallery({ embedded = false }) {
+  const Heading = embedded ? "h2" : "h1";
   const [photos, setPhotos] = useState([]);
   const [status, setStatus] = useState("loading"); // loading | live | sample
   const [tab, setTab] = useState("All Photos");
@@ -187,8 +188,10 @@ export default function Gallery() {
     };
   }, []);
 
-  const visible =
+  const matching =
     tab === "All Photos" ? photos : photos.filter((p) => p.category === tab);
+  // The homepage shows a short preview only.
+  const visible = embedded ? matching.slice(0, 6) : matching;
 
   const close = useCallback(() => setOpenIndex(null), []);
 
@@ -196,9 +199,9 @@ export default function Gallery() {
     <section aria-labelledby="gallery-title" className="bg-white py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header className="text-center">
-          <h1 id="gallery-title" className="font-serif text-3xl font-bold text-[#1E3A8A] sm:text-4xl">
+          <Heading id="gallery-title" className="font-serif text-3xl font-bold text-[#1E3A8A] sm:text-4xl">
             Life at Unison
-          </h1>
+          </Heading>
           <span className="mx-auto mt-4 block h-1 w-16 rounded bg-[#D97706]" aria-hidden="true" />
           <p className="mt-4 text-slate-600">Moments from events across our campuses.</p>
         </header>
@@ -263,6 +266,12 @@ export default function Gallery() {
           </ul>
         )}
       </div>
+
+      {embedded && (
+        <p className="mt-6 text-center">
+          <a href="/gallery" className="text-sm font-bold text-[#1E3A8A] underline">View More Gallery</a>
+        </p>
+      )}
 
       {openIndex !== null && visible[openIndex] && (
         <Lightbox photos={visible} index={openIndex} onChange={setOpenIndex} onClose={close} />
