@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, GraduationCap, Mail, MapPin, Phone } from "lucide-react";
+import { ChevronRight, Mail, MapPin, Phone } from "lucide-react";
 
 const PHONE_DISPLAY = "+91 90300 25181";
 const PHONE_HREF = "tel:+919030025181";
@@ -126,8 +126,9 @@ export default function Footer() {
         {/* Column 1: School summary */}
         <div>
           <div className="mb-5 flex items-center gap-3">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#D97706] bg-white text-[#1E3A8A]">
-              <GraduationCap className="h-6 w-6" aria-hidden="true" />
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="" width="48" height="51" className="h-12 w-auto" />
             </span>
             <span className="leading-tight text-white">
               <span className="block font-serif text-xl font-bold tracking-wide">UNISON</span>

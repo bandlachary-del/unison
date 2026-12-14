@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ChevronDown,
-  GraduationCap,
   Mail,
   MapPin,
   Menu,
@@ -17,9 +16,6 @@ const PHONE_DISPLAY = "+91 90300 25181";
 const PHONE_HREF = "tel:+919030025181";
 const EMAIL = "unison.international.school@gmail.com";
 const ADMISSIONS_LABEL = "Admissions Open 2026–27";
-
-// Set to "/logo.png" (file placed in /public) to replace the built-in crest.
-const LOGO_SRC = "";
 
 const BRANCHES = [
   { label: "All Campuses", href: "/campuses" },
@@ -79,14 +75,8 @@ function Logo() {
       aria-label="Unison Group of Schools, Home"
       className={`flex shrink-0 items-center gap-3 rounded-md ${FOCUS_RING}`}
     >
-      {LOGO_SRC ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={LOGO_SRC} alt="" className="h-12 w-12 object-contain" />
-      ) : (
-        <span className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#D97706] bg-[#1E3A8A] text-white">
-          <GraduationCap className="h-6 w-6" aria-hidden="true" />
-        </span>
-      )}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo.png" alt="" width="56" height="60" className="h-14 w-auto" />
       <span className="leading-tight">
         <span className="block font-serif text-xl font-bold tracking-wide text-[#1E3A8A]">
           UNISON
